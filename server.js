@@ -1,6 +1,8 @@
-const express = require('express');
+ require('dotenv').config({ path: './process.env' });
+
+import express from 'express';
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 
 
 // GCD (Greatest Common Divisor) 
 function getGCD(a, b) {
