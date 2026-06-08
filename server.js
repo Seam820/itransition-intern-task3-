@@ -1,8 +1,10 @@
- require('dotenv').config({ path: './process.env' });
+require('dotenv').config();
 
-import express from 'express';
+const express = require('express');
 const app = express();
-const PORT = process.env.PORT || 
+
+
+const PORT = process.env.PORT || 3000;
 
 // GCD (Greatest Common Divisor) 
 function getGCD(a, b) {
@@ -16,12 +18,15 @@ function getGCD(a, b) {
 
 // LCM (Lowest Common Multiple) 
 function getLCM(a, b) {
+    if (a === 0 || b === 0) return 0;
     return (a * b) / getGCD(a, b);
 }
 
-
+// Natural Number Validation checking
 function isNaturalNumber(value) {
+    if (value === undefined || value === null) return false;
     const num = Number(value);
+    // Check if it's an integer, greater than 0, and that the string representation matches (to avoid cases like " 5 " or "5.0")
     return Number.isInteger(num) && num > 0 && String(num) === String(value).trim();
 }
 
@@ -29,10 +34,10 @@ function isNaturalNumber(value) {
 app.get('/contactwithseam_gmail_com', (req, res) => {
     const { x, y } = req.query;
 
-    // Plain Text 
+    // Response content type set to plain text
     res.setHeader('Content-Type', 'text/plain');
 
-    // Validation checking for x and y, ensuring they are natural numbers: 
+    // Input validation: Check if x and y are present and are natural numbers
     if (!x || !y || !isNaturalNumber(x) || !isNaturalNumber(y)) {
         return res.send('NaN');
     }
@@ -42,7 +47,7 @@ app.get('/contactwithseam_gmail_com', (req, res) => {
 
     const result = getLCM(numX, numY);
     
-    // Sending only the digit or the result as a string
+    
     res.send(String(result));
 });
 
